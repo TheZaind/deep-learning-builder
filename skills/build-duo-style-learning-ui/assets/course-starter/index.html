@@ -7,58 +7,92 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="showcase" aria-label="Interactive course preview">
-    <section class="phone map-phone" aria-label="Course path">
-      <div class="speaker"></div>
-      <header class="topbar">
-        <button class="icon active" type="button" aria-label="Home">⌂</button>
-        <button id="sound-toggle" class="icon" type="button" aria-label="Toggle sound" aria-pressed="true">♪</button>
-        <span>🔥 <strong id="streak">0 day</strong></span>
-        <span>◆ <strong id="xp">0 XP</strong></span>
-      </header>
-      <section class="unit">
-        <p id="section-label"></p>
-        <h1 id="unit-title"></h1>
-      </section>
-      <div class="chapter-strip" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-      <div class="path-wrap">
-        <img src="assets/mika.svg" alt="Mika mascot" class="path-mika">
-        <div id="path" class="path"></div>
-      </div>
-      <nav class="bottom-nav" aria-label="Course navigation">
-        <button class="active" type="button" aria-label="Path">⌂</button>
-        <button type="button" aria-label="Practice">■</button>
-        <button type="button" aria-label="Review">◒</button>
-        <button type="button" aria-label="More">•••</button>
-      </nav>
-    </section>
+  <div class="app-shell">
+    <aside class="left-rail" aria-label="Main navigation">
+      <img src="assets/mika.svg" alt="Mika" class="rail-logo">
+      <button class="rail-button active" type="button" aria-label="Learn">Home</button>
+      <button class="rail-button" type="button" aria-label="Practice">Drill</button>
+      <button class="rail-button" type="button" aria-label="Quests">Quest</button>
+      <button class="rail-button" type="button" aria-label="Profile">Mika</button>
+    </aside>
 
-    <section class="phone lesson-phone">
-      <div class="speaker"></div>
-      <div class="lesson-progress"><span></span></div>
-      <section id="activity" class="card" aria-live="polite"></section>
+    <main class="learning-main">
+      <header class="top-stats">
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true">Sound</button>
+        <span class="stat">Streak <strong id="streak">0 day</strong></span>
+        <span class="stat">XP <strong id="xp">0 XP</strong></span>
+        <span class="stat">Lives <strong>5</strong></span>
+      </header>
+
+      <section class="unit-banner">
+        <div>
+          <p id="section-label"></p>
+          <h1 id="unit-title"></h1>
+        </div>
+        <button class="guidebook" type="button">Guidebook</button>
+      </section>
+
+      <section class="center-stage">
+        <div class="path-column">
+          <img src="assets/mika.svg" alt="" class="path-mika">
+          <div id="path" class="path" aria-label="Lesson path"></div>
+        </div>
+
+        <section id="activity" class="lesson-card" aria-live="polite"></section>
+      </section>
+
       <section class="actions">
         <button id="reset" type="button">Reset</button>
         <button id="export" type="button">Export</button>
       </section>
-    </section>
+    </main>
 
-    <aside class="phone profile-phone">
-      <div class="speaker"></div>
-      <img src="assets/mika.svg" alt="Mika mascot" class="mascot">
-      <h2>Mika</h2>
-      <p id="coach"></p>
-      <div class="profile-stats">
-        <span>Lessons <strong id="course-title">Course</strong></span>
-        <span>Review <strong id="review-count">0</strong></span>
-      </div>
-      <h3>Review</h3>
-      <ul id="review-list"></ul>
-      <button class="match-button" type="button">Start review +10 XP</button>
+    <aside class="right-panel" aria-label="Gamification">
+      <section class="panel-card league-card">
+        <h2>Leaderboard</h2>
+        <p>Mastery League</p>
+        <strong>#2</strong>
+        <button type="button">View leaderboard</button>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-title">
+          <h2>Daily Quests</h2>
+          <span>View all</span>
+        </div>
+        <div class="quest">
+          <span>Earn 10 XP</span>
+          <progress value="0" max="10"></progress>
+          <small>0 / 10</small>
+        </div>
+        <div class="quest">
+          <span>Score 80% in 3 lessons</span>
+          <progress value="0" max="3"></progress>
+          <small>0 / 3</small>
+        </div>
+        <div class="quest">
+          <span>Finish 3 pages in a row</span>
+          <progress value="0" max="3"></progress>
+          <small>0 / 3</small>
+        </div>
+      </section>
+
+      <section class="panel-card coach-card">
+        <img src="assets/mika.svg" alt="Mika mascot">
+        <div>
+          <h2>Mika</h2>
+          <p id="coach"></p>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Review</h2>
+        <ul id="review-list"></ul>
+        <p class="review-count">Due: <strong id="review-count">0</strong></p>
+        <p class="course-name" id="course-title">Course</p>
+      </section>
     </aside>
-  </main>
+  </div>
 
   <dialog id="glossary-dialog">
     <h2 id="term-title"></h2>

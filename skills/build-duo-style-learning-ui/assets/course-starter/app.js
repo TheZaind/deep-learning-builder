@@ -147,7 +147,7 @@ const renderers = { guide: renderGuide, "multiple-choice": renderChoice, "yes-no
 function renderHeader() {
   $("course-title").textContent = data.title;
   const activity = pages[state.current] || pages[0];
-  $("section-label").textContent = activity?.chapter ? `${activity.chapter.title} · Page ${activity.pageIndex + 1}/${activity.chapter.pages.length}` : data.section;
+  $("section-label").textContent = activity?.chapter ? `${activity.chapter.title} - Page ${activity.pageIndex + 1}/${activity.chapter.pages.length}` : data.section;
   $("unit-title").textContent = activity?.title || data.unitTitle;
   $("xp").textContent = `${state.xp} XP`;
   $("streak").textContent = `${state.streak} day`;
@@ -160,7 +160,7 @@ function render() {
   renderHeader();
   renderPath();
   $("activity").replaceChildren(
-    el("div", { class: "slide-count" }, `Chapter ${data.chapters?.findIndex((chapter) => chapter.id === activity.chapter?.id) + 1 || 1} · Slide ${activity.pageIndex + 1 || state.current + 1}`),
+    el("div", { class: "slide-count" }, `Chapter ${data.chapters?.findIndex((chapter) => chapter.id === activity.chapter?.id) + 1 || 1} - Slide ${activity.pageIndex + 1 || state.current + 1}`),
     el("h2", {}, activity.title),
     el("p", {}, activity.objective),
     ...(renderers[activity.type] || renderGuide)(activity)
@@ -175,7 +175,7 @@ $("export").addEventListener("click", () => {
 $("sound-toggle").addEventListener("click", () => {
   state.sound = !state.sound;
   $("sound-toggle").setAttribute("aria-pressed", String(state.sound));
-  $("sound-toggle").textContent = state.sound ? "♪" : "×";
+  $("sound-toggle").textContent = state.sound ? "Sound" : "Muted";
   save();
 });
 render();

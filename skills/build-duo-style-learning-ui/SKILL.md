@@ -9,8 +9,9 @@ Create the course files by copying `assets/course-starter/` and replacing `cours
 
 ## UI Contract
 
-- Keep the first screen as the learning path, not a landing page.
-- Use original friendly education styling: path nodes, Mika mascot, XP/streak/review, light exercise cards and immediate feedback.
+- Keep the first screen as the dark learning path shell, not a landing page.
+- Put the main lesson path in the center. Keep left navigation and right gamification as supporting areas only.
+- Use original friendly education styling: path nodes, Mika mascot, XP/streak/review, leaderboards, daily quests, light exercise cards and immediate feedback.
 - Render chapters as multiple pages/slides with visible page progress. Never compress a full chapter into one screen.
 - Include sound feedback for navigation, correct answers and incorrect answers with a visible sound toggle.
 - Use SVG diagrams by default.
