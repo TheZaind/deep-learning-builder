@@ -136,6 +136,7 @@ function renderHeader() {
   $("streak").textContent = `${state.streak} day`;
   $("coach").textContent = data.coachLine || "Learn it until you can explain it.";
   $("review-list").replaceChildren(...(state.review.length ? state.review : ["No review due"]).map((x) => el("li", {}, x)));
+  if ($("review-count")) $("review-count").textContent = state.review.length;
 }
 function render() {
   const activity = data.activities[state.current];

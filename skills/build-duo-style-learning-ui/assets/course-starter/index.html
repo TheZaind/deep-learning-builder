@@ -7,33 +7,55 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="rail" aria-label="Course path">
-      <div class="brand"><img src="assets/mika.svg" alt=""> <span id="course-title">Course</span></div>
-      <div id="path" class="path"></div>
-    </aside>
-    <main class="stage">
+  <main class="showcase" aria-label="Interactive course preview">
+    <section class="phone map-phone" aria-label="Course path">
+      <div class="speaker"></div>
+      <header class="topbar">
+        <button class="icon active" type="button" aria-label="Home">⌂</button>
+        <span>🔥 <strong id="streak">0 day</strong></span>
+        <span>◆ <strong id="xp">0 XP</strong></span>
+      </header>
       <section class="unit">
-        <div>
-          <p id="section-label"></p>
-          <h1 id="unit-title"></h1>
-        </div>
-        <div class="stats"><span id="xp">0 XP</span><span id="streak">0 day</span></div>
+        <p id="section-label"></p>
+        <h1 id="unit-title"></h1>
       </section>
+      <div class="path-wrap">
+        <img src="assets/mika.svg" alt="Mika mascot" class="path-mika">
+        <div id="path" class="path"></div>
+      </div>
+      <nav class="bottom-nav" aria-label="Course navigation">
+        <button class="active" type="button" aria-label="Path">⌂</button>
+        <button type="button" aria-label="Practice">■</button>
+        <button type="button" aria-label="Review">◒</button>
+        <button type="button" aria-label="More">•••</button>
+      </nav>
+    </section>
+
+    <section class="phone lesson-phone">
+      <div class="speaker"></div>
+      <div class="lesson-progress"><span></span></div>
       <section id="activity" class="card" aria-live="polite"></section>
       <section class="actions">
         <button id="reset" type="button">Reset</button>
         <button id="export" type="button">Export</button>
       </section>
-    </main>
-    <aside class="side">
+    </section>
+
+    <aside class="phone profile-phone">
+      <div class="speaker"></div>
       <img src="assets/mika.svg" alt="Mika mascot" class="mascot">
       <h2>Mika</h2>
       <p id="coach"></p>
+      <div class="profile-stats">
+        <span>Lessons <strong id="course-title">Course</strong></span>
+        <span>Review <strong id="review-count">0</strong></span>
+      </div>
       <h3>Review</h3>
       <ul id="review-list"></ul>
+      <button class="match-button" type="button">Start review +10 XP</button>
     </aside>
-  </div>
+  </main>
+
   <dialog id="glossary-dialog">
     <h2 id="term-title"></h2>
     <p id="term-body"></p>
