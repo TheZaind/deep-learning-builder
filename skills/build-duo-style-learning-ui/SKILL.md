@@ -11,6 +11,7 @@ Create the course files by copying `assets/course-starter/` and replacing `cours
 
 - Keep the first screen as the dark learning path shell, not a landing page.
 - Put the main lesson path in the center. Keep left navigation and right gamification as supporting areas only.
+- Open lesson pages/slides from path nodes in a focused lesson dialog. Do not keep a permanent lesson panel beside the path.
 - Use original friendly education styling: path nodes, Mika mascot, XP/streak/review, leaderboards, daily quests, light exercise cards and immediate feedback.
 - Render chapters as multiple pages/slides with visible page progress. Never compress a full chapter into one screen.
 - Include sound feedback for navigation, correct answers and incorrect answers with a visible sound toggle.

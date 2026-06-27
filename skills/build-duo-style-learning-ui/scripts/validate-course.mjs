@@ -44,10 +44,10 @@ for (const item of data.sourceCoverage || []) {
 const allSourceRefs = new Set((data.activities || []).flatMap((activity) => activity.sourceRefs || []));
 for (const item of data.sourceCoverage || []) if (!allSourceRefs.has(item.id)) errors.push(`${item.id} is not referenced by any activity sourceRefs`);
 for (const item of data.sourceCoverage || []) if (!read("SOURCE_COVERAGE.md").includes(item.id)) errors.push(`SOURCE_COVERAGE.md missing ${item.id}`);
-for (const id of ["path", "activity", "glossary-dialog", "reset", "export"]) if (!read("index.html").includes(`id="${id}"`)) errors.push(`index.html missing #${id}`);
+for (const id of ["path", "activity", "lesson-dialog", "close-lesson", "glossary-dialog", "reset", "export"]) if (!read("index.html").includes(`id="${id}"`)) errors.push(`index.html missing #${id}`);
 if (!/prefers-reduced-motion/.test(read("styles.css"))) errors.push("missing reduced motion CSS");
 if (!/@media\s*\(max-width:\s*\d+px\)/.test(read("styles.css"))) errors.push("missing mobile media query");
-for (const token of ["localStorage", "showModal", "renderSimulation", "reset", "export", "AudioContext", "sound-toggle"]) if (!read("app.js").includes(token)) errors.push(`app.js missing ${token}`);
+for (const token of ["localStorage", "showModal", "lesson-dialog", "close-lesson", "renderSimulation", "reset", "export", "AudioContext", "sound-toggle"]) if (!read("app.js").includes(token)) errors.push(`app.js missing ${token}`);
 if (errors.length) {
   console.error("Course validation failed:");
   for (const error of errors) console.error(`- ${error}`);

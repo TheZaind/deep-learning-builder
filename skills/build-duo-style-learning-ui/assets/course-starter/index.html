@@ -37,8 +37,6 @@
           <img src="assets/mika.svg" alt="" class="path-mika">
           <div id="path" class="path" aria-label="Lesson path"></div>
         </div>
-
-        <section id="activity" class="lesson-card" aria-live="polite"></section>
       </section>
 
       <section class="actions">
@@ -93,6 +91,11 @@
       </section>
     </aside>
   </div>
+
+  <dialog id="lesson-dialog" class="lesson-dialog">
+    <button id="close-lesson" class="close-lesson" type="button" aria-label="Close lesson">Close</button>
+    <section id="activity" class="lesson-card" aria-live="polite"></section>
+  </dialog>
 
   <dialog id="glossary-dialog">
     <h2 id="term-title"></h2>

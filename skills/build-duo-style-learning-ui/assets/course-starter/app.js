@@ -57,7 +57,7 @@ function renderPath() {
     class: `node ${state.done.includes(activity.id) ? "done" : ""} ${index === state.current ? "active" : ""}`,
     type: "button",
     "aria-label": activity.title,
-    onclick: () => { state.current = index; playTone("navigate"); save(); render(); }
+    onclick: () => { state.current = index; playTone("navigate"); save(); render(); $("lesson-dialog")?.showModal(); }
   }, index + 1)));
 }
 function renderGuide(activity) {
@@ -167,6 +167,7 @@ function render() {
   );
 }
 $("close-term").addEventListener("click", () => $("glossary-dialog").close());
+$("close-lesson").addEventListener("click", () => $("lesson-dialog").close());
 $("reset").addEventListener("click", () => { localStorage.removeItem(saveKey); location.reload(); });
 $("export").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
