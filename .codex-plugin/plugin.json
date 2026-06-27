@@ -1,0 +1,25 @@
+{
+  "name": "deep-learning-builder",
+  "version": "0.1.0",
+  "description": "Turn source files into deep, interactive, source-complete learning courses.",
+  "author": {
+    "name": "Maurice"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Deep Learning Builder",
+    "shortDescription": "Build deep interactive courses from source files.",
+    "longDescription": "Create original Duolingo-like learning paths from PDFs, text, and documents with full source coverage, prerequisite checks, quizzes, simulations, spaced review, and verification.",
+    "developerName": "Maurice",
+    "category": "Education",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "brandColor": "#58CC02",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg",
+    "defaultPrompt": [
+      "Turn my PDF into a deep interactive course.",
+      "Build a mastery path from this source file.",
+      "Verify this course covers every source item."
+    ]
+  }
+}

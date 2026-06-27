@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Deep Learning Course"
+  short_description: "Validate coverage and behavior of generated courses."
+  default_prompt: "Verify this generated learning course."

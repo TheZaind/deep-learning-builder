@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Learning Course</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Course path">
+      <div class="brand"><img src="assets/mika.svg" alt=""> <span id="course-title">Course</span></div>
+      <div id="path" class="path"></div>
+    </aside>
+    <main class="stage">
+      <section class="unit">
+        <div>
+          <p id="section-label"></p>
+          <h1 id="unit-title"></h1>
+        </div>
+        <div class="stats"><span id="xp">0 XP</span><span id="streak">0 day</span></div>
+      </section>
+      <section id="activity" class="card" aria-live="polite"></section>
+      <section class="actions">
+        <button id="reset" type="button">Reset</button>
+        <button id="export" type="button">Export</button>
+      </section>
+    </main>
+    <aside class="side">
+      <img src="assets/mika.svg" alt="Mika mascot" class="mascot">
+      <h2>Mika</h2>
+      <p id="coach"></p>
+      <h3>Review</h3>
+      <ul id="review-list"></ul>
+    </aside>
+  </div>
+  <dialog id="glossary-dialog">
+    <h2 id="term-title"></h2>
+    <p id="term-body"></p>
+    <button id="close-term" type="button">Close</button>
+  </dialog>
+  <script src="course-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

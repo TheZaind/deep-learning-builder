@@ -1,0 +1,5 @@
+Kinetic energy is energy of motion.
+KE = 1/2 mv^2.
+A faster object has much more kinetic energy.
+To calculate it, substitute mass and velocity, square velocity, then multiply by mass and one half.
+Velocity matters more than mass in many comparisons because it is squared.

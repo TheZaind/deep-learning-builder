@@ -1,0 +1,28 @@
+---
+name: build-duo-style-learning-ui
+description: Build a standalone original Duolingo-like HTML/CSS/JS learning app from a mastery path and course data. Use when Codex needs the actual course UI, starter app files, quizzes, SVG simulations, glossary, progress state, or source coverage artifact.
+---
+
+# Build Duo Style Learning UI
+
+Create the course files by copying `assets/course-starter/` and replacing `course-data.js` plus course-specific visuals.
+
+## UI Contract
+
+- Keep the first screen as the learning path, not a landing page.
+- Use original friendly education styling: path nodes, Mika mascot, XP/streak/review, light exercise cards and immediate feedback.
+- Use SVG diagrams by default.
+- Use Mermaid only for flowcharts or concept maps that help understanding.
+- Use Three.js only for genuine 3D teaching value such as molecules, anatomy, geometry, physics or spatial systems. If offline/no-network is required, use SVG fallback.
+- Store generated bitmap images under `assets/` only when they teach better than SVG or the user asks.
+- Support keyboard, visible focus, 390px mobile, desktop side panels and `prefers-reduced-motion`.
+
+## Data Contract
+
+`course-data.js` must assign `window.COURSE_DATA` and include:
+
+- `sourcePolicy`, `mascotName: "Mika"`, `learningScience`, `glossary`, `competencies`, `sourceCoverage`, `activities`;
+- per-activity `sourceRefs`;
+- at least six activity types and one `simulation`.
+
+Run `node scripts/validate-course.mjs <course-folder>` after building.

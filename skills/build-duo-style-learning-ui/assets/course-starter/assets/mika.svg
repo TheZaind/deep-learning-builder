@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Mika mascot">
+  <circle cx="80" cy="80" r="70" fill="#58cc02"/>
+  <path d="M35 72c20-6 31-22 45-52 14 30 25 46 45 52-20 6-31 22-45 52-14-30-25-46-45-52z" fill="#fff" opacity=".95"/>
+  <circle cx="58" cy="76" r="9" fill="#102027"/>
+  <circle cx="102" cy="76" r="9" fill="#102027"/>
+  <path d="M57 102c13 12 33 12 46 0" fill="none" stroke="#102027" stroke-width="8" stroke-linecap="round"/>
+  <path d="M32 37l24 8M128 37l-24 8" stroke="#ffc800" stroke-width="8" stroke-linecap="round"/>
+</svg>

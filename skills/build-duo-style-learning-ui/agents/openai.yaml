@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Duo Style Learning UI"
+  short_description: "Build original path-based interactive course apps."
+  default_prompt: "Build the interactive course UI."

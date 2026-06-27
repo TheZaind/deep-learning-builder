@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Mastery Path"
+  short_description: "Design complete learning paths from source inventories."
+  default_prompt: "Design a mastery path for this source inventory."

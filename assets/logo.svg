@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" role="img" aria-label="Deep Learning Builder logo">
+  <rect width="480" height="128" rx="24" fill="#10191c"/>
+  <path d="M36 78c18-4 30-18 36-42 6 24 18 38 36 42-18 4-30 18-36 42-6-24-18-38-36-42z" fill="#58cc02"/>
+  <text x="132" y="58" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">Deep Learning</text>
+  <text x="132" y="92" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#58cc02">Builder</text>
+</svg>

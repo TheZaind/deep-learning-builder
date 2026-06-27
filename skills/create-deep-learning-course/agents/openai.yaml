@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Deep Learning Course"
+  short_description: "Turn source files into deep interactive courses."
+  default_prompt: "Create a deep course from my source file."
