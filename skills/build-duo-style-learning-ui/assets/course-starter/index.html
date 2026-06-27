@@ -12,6 +12,7 @@
       <div class="speaker"></div>
       <header class="topbar">
         <button class="icon active" type="button" aria-label="Home">⌂</button>
+        <button id="sound-toggle" class="icon" type="button" aria-label="Toggle sound" aria-pressed="true">♪</button>
         <span>🔥 <strong id="streak">0 day</strong></span>
         <span>◆ <strong id="xp">0 XP</strong></span>
       </header>
@@ -19,6 +20,9 @@
         <p id="section-label"></p>
         <h1 id="unit-title"></h1>
       </section>
+      <div class="chapter-strip" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
       <div class="path-wrap">
         <img src="assets/mika.svg" alt="Mika mascot" class="path-mika">
         <div id="path" class="path"></div>

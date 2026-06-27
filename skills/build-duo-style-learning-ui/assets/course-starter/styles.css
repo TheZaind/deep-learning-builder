@@ -74,6 +74,7 @@ button:focus-visible, textarea:focus-visible { outline: 4px solid var(--yellow);
   justify-content: space-between;
   padding: 54px 22px 14px;
   color: var(--muted);
+  gap: 8px;
   font-size: 13px;
 }
 .icon, .bottom-nav button {
@@ -93,6 +94,18 @@ button:focus-visible, textarea:focus-visible { outline: 4px solid var(--yellow);
 }
 .unit p { margin: 0 0 4px; font-size: 12px; font-weight: 900; text-transform: uppercase; }
 .unit h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+.chapter-strip {
+  display: flex;
+  gap: 7px;
+  margin: 14px 22px 0;
+}
+.chapter-strip span {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e9eb;
+}
+.chapter-strip span:first-child { background: var(--green); }
 .path-wrap {
   position: relative;
   min-height: 500px;
@@ -167,6 +180,17 @@ button:focus-visible, textarea:focus-visible { outline: 4px solid var(--yellow);
   margin: 0 0 12px;
   font-size: 20px;
   line-height: 1.25;
+}
+.slide-count {
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #0577a8;
+  background: #eaf8ff;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 .card > p { margin: 0 0 16px; color: var(--muted); line-height: 1.45; }
 .prompt { margin-top: 0; color: var(--muted); font-weight: 900; }

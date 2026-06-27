@@ -10,7 +10,7 @@ Design for understanding, not recognition.
 ## Path Rules
 
 1. Start with transfer outcomes: what the learner can explain or do with the source after the course.
-2. Group source inventory items into chapters and 3-8 minute lessons.
+2. Group source inventory items into chapters. Every chapter must contain multiple pages/slides, not one crowded screen.
 3. Add prerequisite bridges before hard items, especially formulas, diagrams and dense terminology.
 4. Use worked examples before independent problems when procedures or formulas appear.
 5. Interleave similar concepts so the learner compares, not pattern-matches.
@@ -33,6 +33,6 @@ Every normal course must include at least six activity types:
 
 ## Course Data Contract
 
-Each activity must include `id`, `type`, `title`, `objective`, `minutes`, `competencyId`, `bloomLevel`, `priorKnowledge`, `transferPrompt`, `sourceRefs`, prompt/content fields and feedback.
+Course data must include `chapters`, where each chapter has `id`, `title` and at least two `pages` referencing activity IDs. Each activity must include `id`, `type`, `title`, `objective`, `minutes`, `competencyId`, `bloomLevel`, `priorKnowledge`, `transferPrompt`, `sourceRefs`, prompt/content fields and feedback.
 
 Read `references/learning-science.md` for the method checklist.

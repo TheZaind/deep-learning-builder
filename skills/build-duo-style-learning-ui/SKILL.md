@@ -11,6 +11,8 @@ Create the course files by copying `assets/course-starter/` and replacing `cours
 
 - Keep the first screen as the learning path, not a landing page.
 - Use original friendly education styling: path nodes, Mika mascot, XP/streak/review, light exercise cards and immediate feedback.
+- Render chapters as multiple pages/slides with visible page progress. Never compress a full chapter into one screen.
+- Include sound feedback for navigation, correct answers and incorrect answers with a visible sound toggle.
 - Use SVG diagrams by default.
 - Use Mermaid only for flowcharts or concept maps that help understanding.
 - Use Three.js only for genuine 3D teaching value such as molecules, anatomy, geometry, physics or spatial systems. If offline/no-network is required, use SVG fallback.
@@ -21,7 +23,7 @@ Create the course files by copying `assets/course-starter/` and replacing `cours
 
 `course-data.js` must assign `window.COURSE_DATA` and include:
 
-- `sourcePolicy`, `mascotName: "Mika"`, `learningScience`, `glossary`, `competencies`, `sourceCoverage`, `activities`;
+- `sourcePolicy`, `mascotName: "Mika"`, `learningScience`, `glossary`, `competencies`, `sourceCoverage`, `chapters`, `sound`, `activities`;
 - per-activity `sourceRefs`;
 - at least six activity types and one `simulation`.
 

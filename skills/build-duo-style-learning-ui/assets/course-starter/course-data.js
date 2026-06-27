@@ -7,6 +7,12 @@ window.COURSE_DATA = {
   mascotName: "Mika",
   coachLine: "Do not memorize first. Predict, test, then explain.",
   learningScience: ["retrieval-practice", "spaced-review", "interleaving", "worked-examples", "self-explanation", "dual-coding", "cognitive-load-control", "transfer"],
+  sound: {
+    enabledByDefault: true,
+    correctHz: 740,
+    incorrectHz: 180,
+    navigateHz: 440
+  },
   glossary: {
     "Kinetic energy": "Energy an object has because it moves.",
     "Mass": "How much matter is in an object, measured in kilograms in the formula.",
@@ -25,6 +31,23 @@ window.COURSE_DATA = {
     { id: "SRC-003", type: "example", source: "fixture line 3", text: "A faster object has much more kinetic energy.", coveredBy: ["energy-sim", "self-explain-speed", "transfer-explain"] },
     { id: "SRC-004", type: "process", source: "fixture line 4", text: "Substitute mass and velocity, square velocity, multiply.", coveredBy: ["worked-order"] },
     { id: "SRC-005", type: "edge-case", source: "fixture line 5", text: "Velocity matters more than mass because it is squared.", coveredBy: ["formula-check", "energy-sim", "boss-question", "transfer-explain"] }
+  ],
+  chapters: [
+    {
+      id: "chapter-1",
+      title: "Formula Foundations",
+      pages: ["guide-terms", "match-terms", "yes-no-motion"]
+    },
+    {
+      id: "chapter-2",
+      title: "Use and Test",
+      pages: ["formula-check", "worked-order", "energy-sim"]
+    },
+    {
+      id: "chapter-3",
+      title: "Explain and Transfer",
+      pages: ["boss-question", "self-explain-speed", "transfer-explain"]
+    }
   ],
   activities: [
     {

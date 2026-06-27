@@ -1,6 +1,7 @@
 const data = window.COURSE_DATA;
 const saveKey = `deep-learning:${data.id || data.title}`;
-const state = JSON.parse(localStorage.getItem(saveKey) || '{"current":0,"xp":0,"streak":0,"done":[],"review":[],"answers":{}}');
+const pages = data.chapters?.flatMap((chapter) => chapter.pages.map((id, pageIndex) => ({ ...data.activities.find((activity) => activity.id === id), chapter, pageIndex }))).filter(Boolean) || data.activities;
+const state = JSON.parse(localStorage.getItem(saveKey) || '{"current":0,"sound":true,"xp":0,"streak":0,"done":[],"review":[],"answers":{}}');
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, children = []) => {
   const node = document.createElement(tag);
@@ -14,6 +15,20 @@ const el = (tag, attrs = {}, children = []) => {
 };
 
 function save() { localStorage.setItem(saveKey, JSON.stringify(state)); }
+function playTone(kind) {
+  if (!state.sound) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  const ctx = new Audio();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.value = data.sound?.[`${kind}Hz`] || 440;
+  gain.gain.setValueAtTime(0.06, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.18);
+}
 function openTerm(term) {
   $("term-title").textContent = term;
   $("term-body").textContent = data.glossary[term] || "No glossary entry yet.";
@@ -31,17 +46,18 @@ function complete(activity, ok, feedback) {
   }
   if (!ok && !state.review.includes(activity.id)) state.review.push(activity.id);
   state.answers[activity.id] = ok;
+  playTone(ok ? "correct" : "incorrect");
   save();
   renderHeader();
   renderPath();
   return box;
 }
 function renderPath() {
-  $("path").replaceChildren(...data.activities.map((activity, index) => el("button", {
+  $("path").replaceChildren(...pages.map((activity, index) => el("button", {
     class: `node ${state.done.includes(activity.id) ? "done" : ""} ${index === state.current ? "active" : ""}`,
     type: "button",
     "aria-label": activity.title,
-    onclick: () => { state.current = index; save(); render(); }
+    onclick: () => { state.current = index; playTone("navigate"); save(); render(); }
   }, index + 1)));
 }
 function renderGuide(activity) {
@@ -130,8 +146,9 @@ function renderSimulation(activity) {
 const renderers = { guide: renderGuide, "multiple-choice": renderChoice, "yes-no": renderChoice, "true-false": renderTrueFalse, matching: renderMatch, ordering: renderOrder, "self-explanation": renderExplain, simulation: renderSimulation, transfer: renderExplain };
 function renderHeader() {
   $("course-title").textContent = data.title;
-  $("section-label").textContent = data.section;
-  $("unit-title").textContent = data.unitTitle;
+  const activity = pages[state.current] || pages[0];
+  $("section-label").textContent = activity?.chapter ? `${activity.chapter.title} · Page ${activity.pageIndex + 1}/${activity.chapter.pages.length}` : data.section;
+  $("unit-title").textContent = activity?.title || data.unitTitle;
   $("xp").textContent = `${state.xp} XP`;
   $("streak").textContent = `${state.streak} day`;
   $("coach").textContent = data.coachLine || "Learn it until you can explain it.";
@@ -139,15 +156,26 @@ function renderHeader() {
   if ($("review-count")) $("review-count").textContent = state.review.length;
 }
 function render() {
-  const activity = data.activities[state.current];
+  const activity = pages[state.current];
   renderHeader();
   renderPath();
-  $("activity").replaceChildren(el("h2", {}, activity.title), el("p", {}, activity.objective), ...(renderers[activity.type] || renderGuide)(activity));
+  $("activity").replaceChildren(
+    el("div", { class: "slide-count" }, `Chapter ${data.chapters?.findIndex((chapter) => chapter.id === activity.chapter?.id) + 1 || 1} · Slide ${activity.pageIndex + 1 || state.current + 1}`),
+    el("h2", {}, activity.title),
+    el("p", {}, activity.objective),
+    ...(renderers[activity.type] || renderGuide)(activity)
+  );
 }
 $("close-term").addEventListener("click", () => $("glossary-dialog").close());
 $("reset").addEventListener("click", () => { localStorage.removeItem(saveKey); location.reload(); });
 $("export").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   el("a", { href: URL.createObjectURL(blob), download: "course-progress.json" }).click();
+});
+$("sound-toggle").addEventListener("click", () => {
+  state.sound = !state.sound;
+  $("sound-toggle").setAttribute("aria-pressed", String(state.sound));
+  $("sound-toggle").textContent = state.sound ? "♪" : "×";
+  save();
 });
 render();

@@ -19,8 +19,12 @@ try {
 } catch (error) {
   errors.push(`course-data.js cannot execute: ${error.message}`);
 }
-for (const key of ["sourceCoverage", "sourcePolicy", "mascotName", "learningScience", "glossary", "competencies", "activities"]) {
+for (const key of ["sourceCoverage", "sourcePolicy", "mascotName", "learningScience", "glossary", "competencies", "activities", "chapters", "sound"]) {
   if (!(key in data)) errors.push(`course-data.js missing ${key}`);
+}
+if (!Array.isArray(data.chapters) || data.chapters.length === 0) errors.push("course needs chapters");
+for (const chapter of data.chapters || []) {
+  if (!Array.isArray(chapter.pages) || chapter.pages.length < 2) errors.push(`${chapter.id || "chapter"} needs at least 2 pages`);
 }
 if (data.mascotName !== "Mika") errors.push('mascotName must be "Mika"');
 if (!Array.isArray(data.activities) || data.activities.length < 6) errors.push("course needs at least 6 activities");
@@ -43,7 +47,7 @@ for (const item of data.sourceCoverage || []) if (!read("SOURCE_COVERAGE.md").in
 for (const id of ["path", "activity", "glossary-dialog", "reset", "export"]) if (!read("index.html").includes(`id="${id}"`)) errors.push(`index.html missing #${id}`);
 if (!/prefers-reduced-motion/.test(read("styles.css"))) errors.push("missing reduced motion CSS");
 if (!/@media\s*\(max-width:\s*\d+px\)/.test(read("styles.css"))) errors.push("missing mobile media query");
-for (const token of ["localStorage", "showModal", "renderSimulation", "reset", "export"]) if (!read("app.js").includes(token)) errors.push(`app.js missing ${token}`);
+for (const token of ["localStorage", "showModal", "renderSimulation", "reset", "export", "AudioContext", "sound-toggle"]) if (!read("app.js").includes(token)) errors.push(`app.js missing ${token}`);
 if (errors.length) {
   console.error("Course validation failed:");
   for (const error of errors) console.error(`- ${error}`);
